@@ -1,45 +1,23 @@
 **files**  
-1. `calculator.py` – main application logic and user interface.  
-2. `operations.py` – pure functions that perform arithmetic and validation.  
-3. `utils.py` – helper functions for input parsing and formatting.
+1. `main.py` – entry point, contains the main loop and user interaction.  
+2. `utils.py` – helper functions for input validation, calculation, and output formatting.  
 
----
+**functions**  
 
-**task functions**
-
-| Module | Function | Inputs | Return value | Description & invalid‑input handling |
-|--------|----------|--------|--------------|--------------------------------------|
-| `operations.py` | `add(a: float, b: float) -> float` | two numbers | sum | Returns `a + b`. No special error handling – called only after validation. |
-| | `subtract(a: float, b: float) -> float` | two numbers | difference | Returns `a - b`. |
-| | `multiply(a: float, b: float) -> float` | two numbers | product | Returns `a * b`. |
-| | `divide(a: float, b: float) -> float` | two numbers | quotient | If `b == 0` raises `ZeroDivisionError`; otherwise returns `a / b`. |
-| | `calculate(a: float, b: float, op: str) -> float` | two numbers, operator | result | Dispatches to the appropriate operation; if `op` not in `{'+' , '-', '*', '/'}` raises `ValueError`. |
-| `utils.py` | `parse_number(s: str) -> float` | string | numeric value | Tries `float(s)`; on failure raises `ValueError` with message “Invalid number: {s}”. |
-| | `format_result(value: float) -> str` | numeric | formatted string | Returns `"{:.2f}".format(value)` if value has fractional part, else `str(int(value))`. |
-| | `is_exit_command(s: str) -> bool` | string | bool | Returns `True` if `s.lower()` in `{'q', 'quit', 'exit'}`. |
-| `calculator.py` | `prompt_user() -> tuple[float, float, str]` | none | `(a, b, op)` | Repeatedly asks for first number, second number, and operator, using `utils.parse_number` and validating operator. On invalid input prints error and re‑prompts. |
-| | `main() -> None` | none | None | Loop: call `prompt_user`, call `operations.calculate`, format and display result. Handles `ZeroDivisionError` and `ValueError` by printing appropriate error messages. Exits when `is_exit_command` is true, printing “Goodbye!”. |
-
----
+| Name | Inputs | Return value | Description | Invalid‑input behaviour |
+|------|--------|--------------|-------------|------------------------|
+| `get_number(prompt)` | `prompt` – string | `float` | Prompts the user with `prompt`, reads a line, attempts to convert to `float`. | If conversion fails, prints “Invalid number, try again.” and returns `None`. |
+| `get_operation()` | – | `str` | Prompts the user to enter “+” or “-”. | If input is not “+” or “-”, prints “Invalid operation, try again.” and returns `None`. |
+| `calculate(a, b, op)` | `a` – float, `b` – float, `op` – str | `float` | Performs `a + b` if `op` is “+”, else `a - b`. | Assumes `op` is valid; called only after validation. |
+| `format_result(a, op, b, res)` | `a` – float, `op` – str, `b` – float, `res` – float | `str` | Returns a string `Result: a op b = res` with numbers formatted to remove trailing zeros. | None. |
+| `main_loop()` | – | – | Repeatedly: get two numbers, get operation, calculate, display result. After each calculation, asks “Continue? (y/n)”. Exits when user enters “n”, “q”, or “exit”. | Uses the helper functions; on `None` return from helpers, repeats the prompt. |
+| `run()` | – | – | Calls `main_loop()`. | None. |
 
 **data storage**  
-No persistent storage is required. All data (operands, operator, result) are kept in local variables within the function calls. No external files or databases are used.
-
----
+No persistent storage is required. All data lives in local variables during a session.
 
 **how to run**  
-1. Open a terminal.  
-2. Navigate to the directory containing the three files.  
-3. Execute:  
-
 ```bash
-python calculator.py
+$ python main.py
 ```
-
-4. The program will prompt:
-
-```
-Enter first number (or 'q' to quit): 
-```
-
-5. Provide input as requested. To exit, type `q`, `quit`, or `exit` at any prompt. The program will terminate with “Goodbye!”.
+The program will start, prompt for the first number, second number, and operation. After showing the result it will ask whether to continue. Enter `q`, `exit`, or `n` to terminate. All interaction occurs in the console.

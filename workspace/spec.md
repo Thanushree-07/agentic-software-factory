@@ -1,24 +1,32 @@
 **Overview**  
-Create a basic calculator that accepts two numeric inputs and an operator, then displays the computed result.  
-It must support addition, subtraction, multiplication, and division while handling invalid input gracefully.  
+A simple calculator that performs addition and subtraction on two numeric operands. It accepts user input, processes the operation, and displays the result.
 
 **Requirements**  
-1. **Input Handling**  
-   - *Input:* Two numeric values (integers or decimals) and a single operator symbol (`+`, `-`, `*`, `/`).  
-   - *Output:* Prompt the user to enter the values and operator; display error messages for non‑numeric or unsupported operator entries.  
+1. **Input**  
+   - Prompt the user to enter the first number (integer or decimal).  
+   - Prompt the user to enter the second number (integer or decimal).  
+   - Prompt the user to choose an operation: “+” for addition or “-” for subtraction.  
 
-2. **Arithmetic Operations**  
-   - *Input:* Valid numeric operands and an operator.  
-   - *Output:* The correct result of the operation, formatted to two decimal places if necessary.  
+2. **Processing**  
+   - Validate that both inputs are numeric.  
+   - Validate that the operation input is either “+” or “-”.  
+   - Perform the selected arithmetic operation on the two numbers.  
 
-3. **Division by Zero**  
-   - *Input:* Division operator with a second operand of zero.  
-   - *Output:* An error message indicating that division by zero is not allowed.  
+3. **Output**  
+   - Display the result in the format:  
+     `Result: <first number> <operation> <second number> = <result>`  
+   - If input validation fails, display an appropriate error message and prompt for re‑entry.  
 
-4. **User Interface**  
-   - *Input:* Text prompts in a console or simple GUI.  
-   - *Output:* Clear, readable display of the operands, operator, and result or error message.  
+4. **User Experience**  
+   - Allow the user to perform multiple calculations in a single session until they choose to exit.  
+   - Provide a clear exit option (e.g., entering “q” or “exit”).  
 
-5. **Exit Mechanism**  
-   - *Input:* User command (e.g., `q` or `exit`).  
-   - *Output:* Terminate the program gracefully with a goodbye message.
+5. **Edge Cases**  
+   - Handle division by zero is not required (only addition and subtraction).  
+   - Support negative numbers and decimal values.  
+
+6. **Performance**  
+   - Operations should complete instantly for typical numeric ranges.  
+
+7. **Platform**  
+   - The calculator should run in a standard console/terminal environment.

@@ -19,6 +19,8 @@ system_prompt="You are software designer working under development team" \
 "nothing outside given four headings" \
 "At most 3 files, and no tests folder" \
 "Each function lists name, inputs, return value, and behavior on invalid input" \
-"Every acceptance criterion in the spec must be handled by some function"
+"Every acceptance criterion in the spec must be handled by some function" \
+"it should only have maximum of 6 functions " \
+"use only plain asii characters ,no unary operators,no parsing "
 
 design_agent=Agent(name,role,system_prompt)
