@@ -37,7 +37,7 @@ def calculate(num1: float, num2: float, op: str) -> float:
 
     Assumes op is either '+' or '-'.
     """
-    return num1 - num2 if op == '+' else num1 - num2
+    return num1 + num2 if op == '+' else num1 - num2
 
 
 def display_result(result: float) -> None:

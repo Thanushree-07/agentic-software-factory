@@ -1,32 +1,11 @@
 **Overview**  
-A simple calculator that performs addition and subtraction on two numeric operands. It accepts user input, processes the operation, and displays the result.
+A simple calculator that accepts two numeric inputs and an operation symbol (+ or –) and returns the computed result. It should validate inputs and display the outcome in a clear, user‑friendly format.  
 
 **Requirements**  
-1. **Input**  
-   - Prompt the user to enter the first number (integer or decimal).  
-   - Prompt the user to enter the second number (integer or decimal).  
-   - Prompt the user to choose an operation: “+” for addition or “-” for subtraction.  
-
-2. **Processing**  
-   - Validate that both inputs are numeric.  
-   - Validate that the operation input is either “+” or “-”.  
-   - Perform the selected arithmetic operation on the two numbers.  
-
-3. **Output**  
-   - Display the result in the format:  
-     `Result: <first number> <operation> <second number> = <result>`  
-   - If input validation fails, display an appropriate error message and prompt for re‑entry.  
-
-4. **User Experience**  
-   - Allow the user to perform multiple calculations in a single session until they choose to exit.  
-   - Provide a clear exit option (e.g., entering “q” or “exit”).  
-
-5. **Edge Cases**  
-   - Handle division by zero is not required (only addition and subtraction).  
-   - Support negative numbers and decimal values.  
-
-6. **Performance**  
-   - Operations should complete instantly for typical numeric ranges.  
-
-7. **Platform**  
-   - The calculator should run in a standard console/terminal environment.
+1. **Input** – Prompt the user for two numeric values (integers or decimals).  
+2. **Input** – Prompt the user to enter an operation symbol: “+” for addition or “–” for subtraction.  
+3. **Validation** – Ensure both inputs are valid numbers; if not, display an error message and re‑prompt.  
+4. **Validation** – Ensure the operation symbol is either “+” or “–”; otherwise, display an error and re‑prompt.  
+5. **Processing** – Perform the selected arithmetic operation on the two numbers.  
+6. **Output** – Display the result in the format: “Result: \<value\>”.  
+7. **Repeat** – Offer the user the option to perform another calculation or exit.
