@@ -1,0 +1,16 @@
+[
+  "test_app.py::test_calculate_add",
+  "test_app.py::test_calculate_div",
+  "test_app.py::test_calculate_div_zero",
+  "test_app.py::test_format_result_float",
+  "test_app.py::test_format_result_str",
+  "test_app.py::test_main_calls_run_calculator",
+  "test_app.py::test_parse_number_invalid",
+  "test_app.py::test_parse_number_valid",
+  "test_app.py::test_run_calculator_add",
+  "test_app.py::test_run_calculator_div_zero",
+  "test_app.py::test_run_calculator_invalid_number",
+  "test_app.py::test_run_calculator_invalid_operation",
+  "test_app.py::test_validate_operation_invalid",
+  "test_app.py::test_validate_operation_valid"
+]

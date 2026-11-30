@@ -1,76 +1,56 @@
-#!/usr/bin/env python3
+# calculator.py
+"""Basic calculator logic."""
 
-"""Simple calculator that performs addition or subtraction on two numbers.
+from __future__ import annotations
 
-The program repeatedly prompts the user for input, validates it, performs the
-calculation, displays the result, and asks whether to continue.
-"""
+# Parsing and validation
 
-
-def get_number(prompt: str) -> float:
-    """Prompt the user for a number and return it as a float.
-
-    Repeats until a valid numeric value is entered.
-    """
-    while True:
-        try:
-            value = float(input(prompt))
-            return value
-        except ValueError:
-            print("Invalid number. Please try again.")
+def parse_number(s: str) -> float:
+    try:
+        return float(s)
+    except ValueError:
+        raise ValueError(f"Invalid number: {s}")
 
 
-def get_operation() -> str:
-    """Prompt the user to enter '+' or '-'.
+def validate_operation(op: str) -> str:
+    if op not in {"+", "-", "*", "/"}:
+        raise ValueError(f"Unsupported operation: {op}")
+    return op
 
-    Repeats until a valid operation symbol is entered.
-    """
-    while True:
-        op = input("Enter operation ('+' or '-'): ")
-        if op in ('+', '-'):  # valid
-            return op
-        print("Invalid operation. Please enter '+' or '-'.")
+# Calculation
 
+def calculate(a: float, b: float, op: str):
+    if op == "+":
+        return a + b
+    if op == "-":
+        return a - b
+    if op == "*":
+        return a * b
+    if op == "/":
+        return "Infinity" if b == 0 else a / b
+    raise ValueError(f"Unsupported operation: {op}")
 
-def calculate(num1: float, num2: float, op: str) -> float:
-    """Return the result of adding or subtracting two numbers.
+# Result formatting
 
-    Assumes op is either '+' or '-'.
-    """
-    return num1 + num2 if op == '+' else num1 - num2
+def format_result(result):
+    return result if isinstance(result, str) else f"{result:g}"
 
+# User interaction
 
-def display_result(result: float) -> None:
-    """Print the calculation result in a user‑friendly format."""
-    print(f"Result: {result}")
+def run_calculator() -> None:
+    try:
+        a = parse_number(input("Enter first number: "))
+        b = parse_number(input("Enter second number: "))
+        op = validate_operation(input("Enter operation (+ - * /): "))
+        res = calculate(a, b, op)
+        print(f"Result: {format_result(res)}")
+    except Exception as e:
+        print(e)
 
-
-def ask_continue() -> bool:
-    """Ask the user whether to perform another calculation.
-
-    Returns True for 'y' or 'Y', False for 'n' or 'N'.
-    Repeats until a valid response is entered.
-    """
-    while True:
-        choice = input("Do you want to calculate again? (y/n): ")
-        if choice in ('y', 'Y'):
-            return True
-        if choice in ('n', 'N'):
-            return False
-        print("Please enter 'y' or 'n'.")
-
+# Entry point
 
 def main() -> None:
-    """Main program loop."""
-    while True:
-        num1 = get_number("Enter first number: ")
-        num2 = get_number("Enter second number: ")
-        op = get_operation()
-        result = calculate(num1, num2, op)
-        display_result(result)
-        if not ask_continue():
-            break
-
+    run_calculator()
 
 if __name__ == "__main__":
     main()

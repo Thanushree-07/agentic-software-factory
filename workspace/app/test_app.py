@@ -1,117 +1,106 @@
 import builtins
-import io
-import sys
 import pytest
 
-from calculator import get_number, get_operation, calculate, display_result, ask_continue, main
+from calculator import (
+    parse_number,
+    validate_operation,
+    calculate,
+    format_result,
+    run_calculator,
+    main,
+)
 
-# Helper to patch input with a sequence of responses
-class InputMock:
-    def __init__(self, responses):
-        self.responses = iter(responses)
-    def __call__(self, *args, **kwargs):
-        return next(self.responses)
+# ---------- parse_number ----------
 
-# Helper to capture stdout
-class CaptureStdout:
-    def __enter__(self):
-        self._stdout = sys.stdout
-        sys.stdout = self._stringio = io.StringIO()
-        return self._stringio
-    def __exit__(self, exc_type, exc, tb):
-        sys.stdout = self._stdout
+def test_parse_number_valid():
+    assert parse_number("3") == 3.0
+    assert parse_number("-2.5") == -2.5
+    assert parse_number("0.001") == 0.001
 
-# Test get_number with valid input
 
-def test_get_number_valid(monkeypatch):
-    monkeypatch.setattr(builtins, 'input', lambda _: '3.5')
-    assert get_number('Enter: ') == 3.5
+def test_parse_number_invalid():
+    with pytest.raises(ValueError) as exc:
+        parse_number("abc")
+    assert str(exc.value) == "Invalid number: abc"
 
-# Test get_number with invalid then valid
+# ---------- validate_operation ----------
 
-def test_get_number_invalid_then_valid(monkeypatch):
-    monkeypatch.setattr(builtins, 'input', InputMock(['abc', '4']))
-    with CaptureStdout() as out:
-        result = get_number('Enter: ')
-    assert result == 4.0
-    assert 'Invalid number' in out.getvalue()
+def test_validate_operation_valid():
+    for op in "+-*/":
+        assert validate_operation(op) == op
 
-# Test get_operation valid '+'
 
-def test_get_operation_plus(monkeypatch):
-    monkeypatch.setattr(builtins, 'input', lambda _: '+')
-    assert get_operation() == '+'
+def test_validate_operation_invalid():
+    with pytest.raises(ValueError) as exc:
+        validate_operation("x")
+    assert str(exc.value) == "Unsupported operation: x"
 
-# Test get_operation valid '-'
-
-def test_get_operation_minus(monkeypatch):
-    monkeypatch.setattr(builtins, 'input', lambda _: '-')
-    assert get_operation() == '-'
-
-# Test get_operation invalid then valid
-
-def test_get_operation_invalid_then_valid(monkeypatch):
-    monkeypatch.setattr(builtins, 'input', InputMock(['x', '+']))
-    with CaptureStdout() as out:
-        op = get_operation()
-    assert op == '+'
-    assert 'Invalid operation' in out.getvalue()
-
-# Test calculate addition
+# ---------- calculate ----------
 
 def test_calculate_add():
-    assert calculate(2, 3, '+') == 5
+    assert calculate(2, 3, "+") == 5
 
-# Test calculate subtraction
 
-def test_calculate_subtract():
-    assert calculate(5, 2, '-') == 3
+def test_calculate_div_zero():
+    assert calculate(5, 0, "/") == "Infinity"
 
-# Test display_result
 
-def test_display_result(monkeypatch):
-    with CaptureStdout() as out:
-        display_result(7.5)
-    assert out.getvalue() == 'Result: 7.5\n'
+def test_calculate_div():
+    assert calculate(10, 2, "/") == 5.0
 
-# Test ask_continue yes
+# ---------- format_result ----------
 
-def test_ask_continue_yes(monkeypatch):
-    monkeypatch.setattr(builtins, 'input', lambda _: 'y')
-    assert ask_continue() is True
+def test_format_result_float():
+    assert format_result(2.0) == "2"
+    assert format_result(2.5000) == "2.5"
+    assert format_result(0.0001) == "0.0001"
 
-# Test ask_continue no
 
-def test_ask_continue_no(monkeypatch):
-    monkeypatch.setattr(builtins, 'input', lambda _: 'N')
-    assert ask_continue() is False
+def test_format_result_str():
+    assert format_result("Error") == "Error"
 
-# Test ask_continue invalid then yes
+# ---------- run_calculator helper ----------
 
-def test_ask_continue_invalid_then_yes(monkeypatch):
-    monkeypatch.setattr(builtins, 'input', InputMock(['maybe', 'Y']))
-    with CaptureStdout() as out:
-        result = ask_continue()
-    assert result is True
-    assert "Please enter 'y' or 'n'" in out.getvalue()
+def run_calculator_with_inputs(monkeypatch, inputs):
+    it = iter(inputs)
+    monkeypatch.setattr(builtins, "input", lambda _: next(it))
+    captured = []
+    monkeypatch.setattr(builtins, "print", lambda *args, **kwargs: captured.append(" ".join(map(str, args))))
+    run_calculator()
+    return captured
 
-# Test main loop single calculation
+# ---------- run_calculator tests ----------
 
-def test_main_single_calculation(monkeypatch):
-    monkeypatch.setattr(builtins, 'input', InputMock(['1', '2', '+', 'n']))
-    with CaptureStdout() as out:
-        main()
-    output = out.getvalue()
-    assert 'Result: 3.0' in output
-    # Prompt not printed due to mocked input
+def test_run_calculator_add(monkeypatch):
+    inputs = ["2", "3", "+"]
+    captured = run_calculator_with_inputs(monkeypatch, inputs)
+    assert "Result: 5" in captured[0]
 
-# Test main loop two calculations
 
-def test_main_two_calculations(monkeypatch):
-    monkeypatch.setattr(builtins, 'input', InputMock(['1', '2', '+', 'y', '3', '4', '-', 'n']))
-    with CaptureStdout() as out:
-        main()
-    output = out.getvalue()
-    assert output.count('Result:') == 2
-    assert 'Result: 3.0' in output
-    assert 'Result: -1.0' in output
+def test_run_calculator_div_zero(monkeypatch):
+    inputs = ["5", "0", "/"]
+    captured = run_calculator_with_inputs(monkeypatch, inputs)
+    assert "Result: Infinity" in captured[0]
+
+
+def test_run_calculator_invalid_number(monkeypatch):
+    inputs = ["abc", "1", "+"]
+    captured = run_calculator_with_inputs(monkeypatch, inputs)
+    assert "Invalid number: abc" in captured[0]
+
+
+def test_run_calculator_invalid_operation(monkeypatch):
+    inputs = ["1", "2", "x"]
+    captured = run_calculator_with_inputs(monkeypatch, inputs)
+    assert "Unsupported operation: x" in captured[0]
+
+# ---------- main ----------
+
+def test_main_calls_run_calculator(monkeypatch):
+    called = False
+    def fake_run():
+        nonlocal called
+        called = True
+    monkeypatch.setattr("calculator.run_calculator", fake_run)
+    main()
+    assert called

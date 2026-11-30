@@ -1,21 +1,40 @@
 **files**  
-1. `calculator.py` – contains all functions and the program entry point.  
+1. `calculator.py` – main module containing all logic.  
+2. `cli.py` – command‑line interface that reads user input and prints the result.  
+3. `__init__.py` – empty file to make the directory a package.
+
+---
 
 **functions**  
-| name | inputs | return value | description | invalid‑input behaviour |
+
+| Name | Inputs | Return value | Description | Invalid‑input behaviour |
 |------|--------|--------------|-------------|------------------------|
-| `get_number(prompt)` | `prompt` (str) | `float` | Prompts the user with `prompt`, reads a line, attempts to convert to a float. | If conversion fails, prints “Invalid number. Please try again.” and repeats the prompt. |
-| `get_operation()` | – | `str` | Prompts the user to enter “+” or “–”. | If the input is not “+” or “–”, prints “Invalid operation. Please enter '+' or '-'.” and repeats the prompt. |
-| `calculate(num1, num2, op)` | `num1` (float), `num2` (float), `op` (str) | `float` | Returns `num1 + num2` if `op` is “+”, otherwise returns `num1 - num2`. | Assumes `op` is valid; no extra validation needed. |
-| `display_result(result)` | `result` (float) | – | Prints “Result: \<result\>” to the console. |
-| `ask_continue()` | – | `bool` | Asks the user “Do you want to calculate again? (y/n):”. Returns `True` if the user enters “y” or “Y”, otherwise `False`. | If the input is not “y”/“Y”/“n”/“N”, prints “Please enter 'y' or 'n'.” and repeats the prompt. |
-| `main()` | – | – | Orchestrates the program: calls `get_number` twice, `get_operation`, `calculate`, `display_result`, and loops while `ask_continue()` is `True`. |
+| `parse_number(s)` | `s` – string | `float` | Converts a string to a float. | Raises `ValueError` with message `"Invalid number: <s>"`. |
+| `validate_operation(op)` | `op` – string | `str` | Checks that `op` is one of `"+", "-", "*", "/"`. | Raises `ValueError` with message `"Unsupported operation: <op>"`. |
+| `calculate(a, b, op)` | `a`, `b` – float, `op` – str | `float` or `str` | Performs `a op b`. For division, if `b == 0` returns the string `"Infinity"`. | Raises `ZeroDivisionError` only when `op` is `/` and `b == 0`; otherwise raises `ValueError`. |
+| `format_result(result)` | `result` – float or str | `str` | Converts the numeric result to a string with no trailing zeros. If `result` is a string (error), returns it unchanged. | None. |
+| `run_calculator()` | None | None | Orchestrates reading two numbers and an operation from the user, calls the above functions, and prints the formatted result or error. | Catches all exceptions and prints the exception message. |
+| `main()` | None | None | Entry point for the script; simply calls `run_calculator()`. | None. |
+
+---
 
 **data storage**  
-All data are kept in local variables inside the functions; no external files or databases are used. The only persistent state is the loop control in `main()`.
+No persistent storage is required. All data lives in memory during a single execution. The only state is the two numeric operands and the operation string passed between functions.
+
+---
 
 **how to run**  
 ```bash
-python calculator.py
+# From the directory containing calculator.py and cli.py
+python cli.py
 ```
-The program will prompt the user for the two numbers, the operation, display the result, and then ask whether to perform another calculation. The user interacts entirely via the console.
+The program will prompt:
+
+```
+Enter first number: 
+Enter second number: 
+Enter operation (+ - * /): 
+Result: <value or error message>
+```
+
+The user supplies the two numbers and the operation selector exactly as shown. No additional arguments are needed.
