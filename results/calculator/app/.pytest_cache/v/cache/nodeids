@@ -1,0 +1,14 @@
+[
+  "test_app.py::test_addition",
+  "test_app.py::test_calculate_invalid_operator",
+  "test_app.py::test_calculate_operations",
+  "test_app.py::test_main_cancel",
+  "test_app.py::test_main_success",
+  "test_app.py::test_main_unexpected_error",
+  "test_app.py::test_prompt_number_empty_raises",
+  "test_app.py::test_prompt_number_invalid_then_valid",
+  "test_app.py::test_prompt_number_valid",
+  "test_app.py::test_prompt_operator_invalid_then_valid",
+  "test_app.py::test_prompt_operator_valid",
+  "test_app.py::test_subtraction"
+]

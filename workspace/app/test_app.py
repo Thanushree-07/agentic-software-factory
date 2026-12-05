@@ -1,106 +1,64 @@
 import builtins
 import pytest
+from calculator import calculate
+from ui import prompt_number, prompt_operation, show_result, show_error
 
-from calculator import (
-    parse_number,
-    validate_operation,
-    calculate,
-    format_result,
-    run_calculator,
-    main,
-)
-
-# ---------- parse_number ----------
-
-def test_parse_number_valid():
-    assert parse_number("3") == 3.0
-    assert parse_number("-2.5") == -2.5
-    assert parse_number("0.001") == 0.001
-
-
-def test_parse_number_invalid():
-    with pytest.raises(ValueError) as exc:
-        parse_number("abc")
-    assert str(exc.value) == "Invalid number: abc"
-
-# ---------- validate_operation ----------
-
-def test_validate_operation_valid():
-    for op in "+-*/":
-        assert validate_operation(op) == op
-
-
-def test_validate_operation_invalid():
-    with pytest.raises(ValueError) as exc:
-        validate_operation("x")
-    assert str(exc.value) == "Unsupported operation: x"
-
-# ---------- calculate ----------
 
 def test_calculate_add():
-    assert calculate(2, 3, "+") == 5
+    assert calculate(2, 3, "add") == 5
 
 
-def test_calculate_div_zero():
-    assert calculate(5, 0, "/") == "Infinity"
+def test_calculate_sub():
+    assert calculate(5, 2, "sub") == 3
 
 
-def test_calculate_div():
-    assert calculate(10, 2, "/") == 5.0
-
-# ---------- format_result ----------
-
-def test_format_result_float():
-    assert format_result(2.0) == "2"
-    assert format_result(2.5000) == "2.5"
-    assert format_result(0.0001) == "0.0001"
+def test_calculate_invalid_op():
+    with pytest.raises(ValueError) as exc:
+        calculate(1, 2, "mul")
+    assert "Unsupported operation" in str(exc.value)
 
 
-def test_format_result_str():
-    assert format_result("Error") == "Error"
-
-# ---------- run_calculator helper ----------
-
-def run_calculator_with_inputs(monkeypatch, inputs):
-    it = iter(inputs)
-    monkeypatch.setattr(builtins, "input", lambda _: next(it))
-    captured = []
-    monkeypatch.setattr(builtins, "print", lambda *args, **kwargs: captured.append(" ".join(map(str, args))))
-    run_calculator()
-    return captured
-
-# ---------- run_calculator tests ----------
-
-def test_run_calculator_add(monkeypatch):
-    inputs = ["2", "3", "+"]
-    captured = run_calculator_with_inputs(monkeypatch, inputs)
-    assert "Result: 5" in captured[0]
+def test_prompt_number_valid(monkeypatch):
+    monkeypatch.setattr(builtins, "input", lambda _: "3.14")
+    assert prompt_number("Enter") == 3.14
 
 
-def test_run_calculator_div_zero(monkeypatch):
-    inputs = ["5", "0", "/"]
-    captured = run_calculator_with_inputs(monkeypatch, inputs)
-    assert "Result: Infinity" in captured[0]
+def test_prompt_number_invalid_then_valid(monkeypatch, capsys):
+    inputs = iter(["abc", "2"])
+    monkeypatch.setattr(builtins, "input", lambda _: next(inputs))
+    result = prompt_number("Enter")
+    captured = capsys.readouterr()
+    assert "Error: Invalid number" in captured.out
+    assert result == 2.0
+
+@pytest.mark.parametrize("user_input,expected", [
+    ("1", "add"),
+    ("2", "sub"),
+    ("add", "add"),
+    ("sub", "sub"),
+    ("ADD", "add"),
+    ("SuB", "sub"),
+])
+def test_prompt_operation_valid(monkeypatch, user_input, expected):
+    monkeypatch.setattr(builtins, "input", lambda _: user_input)
+    # suppress printed menu
+    assert prompt_operation() == expected
 
 
-def test_run_calculator_invalid_number(monkeypatch):
-    inputs = ["abc", "1", "+"]
-    captured = run_calculator_with_inputs(monkeypatch, inputs)
-    assert "Invalid number: abc" in captured[0]
+def test_prompt_operation_invalid_then_valid(monkeypatch, capsys):
+    inputs = iter(["x", "1"])
+    monkeypatch.setattr(builtins, "input", lambda _: next(inputs))
+    result = prompt_operation()
+    captured = capsys.readouterr()
+    assert "Error: Invalid selection" in captured.out
+    assert result == "add"
 
+def test_show_result(capsys):
+    show_result(42)
+    captured = capsys.readouterr()
+    assert captured.out.strip() == "Result: 42"
 
-def test_run_calculator_invalid_operation(monkeypatch):
-    inputs = ["1", "2", "x"]
-    captured = run_calculator_with_inputs(monkeypatch, inputs)
-    assert "Unsupported operation: x" in captured[0]
-
-# ---------- main ----------
-
-def test_main_calls_run_calculator(monkeypatch):
-    called = False
-    def fake_run():
-        nonlocal called
-        called = True
-    monkeypatch.setattr("calculator.run_calculator", fake_run)
-    main()
-    assert called
+def test_show_error(capsys):
+    show_error("something went wrong")
+    captured = capsys.readouterr()
+    assert captured.out.strip() == "Error: something went wrong"

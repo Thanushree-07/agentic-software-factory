@@ -24,6 +24,10 @@ system_prompt = (
     "Do not fix it and do not work around it.\n"
     "- Use only the Python standard library and pytest. Plain ASCII characters only.\n"
     "- Keep test_app.py under 60 lines.\n"
+    "- Call list_files once and read each file once. Then write test_app.py "
+    "immediately. Do not list or read files repeatedly.\n"
+    "- Only use these tool arguments: read_file(path), list_files(path), "
+    "edit_file(path, content), run_command(command).\n"
     "- The OS is Windows. Paths are relative to the workspace folder, "
     "never start with 'workspace/' and never use '..'.\n\n"
     "Final reply format (the first line must be exactly one of these):\n"
@@ -37,4 +41,5 @@ tester = Agent(
     name, role, system_prompt,
     tool_names=["read_file", "list_files", "edit_file", "run_command"],
     root="workspace/app",
+    max_steps=30,
 )

@@ -4,7 +4,7 @@ from core.tools import make_tools,TOOL_SCHEMAS
 import json
 import os
 class Agent:
-    def __init__(self,name,role,system_prompt,tool_names=None,root="workspace/app",model="openai/gpt-oss-20b", max_steps=20):
+    def __init__(self,name,role,system_prompt,tool_names=None,root="workspace/app",model="openai/gpt-oss-120b", max_steps=20):
         self.name=name
         self.role=role
         self.system_prompt=system_prompt
