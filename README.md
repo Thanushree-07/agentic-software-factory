@@ -2,9 +2,9 @@
 
 A multi-agent system that turns a one-line app idea into working, tested Python code. Specialized AI agents handle requirements, design, coding, testing and debugging, and an orchestrator connects them.
 
-The core agent loop is adapted from my Project 1: [link to Project 1 repo]
+The core agent loop is adapted from my Project 1: https://github.com/Thanushree-07/AI-Coding-Agent
 
-Demo video: [link]
+
 
 ## How it works
 <img width="1066" height="660" alt="Untitled" src="https://github.com/user-attachments/assets/54a7f823-75c7-4b91-840a-72777571217b" />
