@@ -7,14 +7,8 @@ The core agent loop is adapted from my Project 1: [link to Project 1 repo]
 Demo video: [link]
 
 ## How it works
+<img width="1066" height="660" alt="Untitled" src="https://github.com/user-attachments/assets/54a7f823-75c7-4b91-840a-72777571217b" />
 
-```
-Idea -> Requirements -> Design -> Coder -> Tester -> pytest check
-                                                        |
-                                              fail -> Debugger -> pytest (max 3 attempts)
-                                                        |
-                                                      pass -> done
-```
 
 | Agent | Input | Output | Tools |
 |---|---|---|---|
