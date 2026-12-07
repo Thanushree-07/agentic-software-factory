@@ -1,0 +1,12 @@
+[
+  "test_app.py::test_clean_input_trims",
+  "test_app.py::test_clean_input_type_error",
+  "test_app.py::test_count_words_basic",
+  "test_app.py::test_count_words_type_error",
+  "test_app.py::test_display_count_invalid",
+  "test_app.py::test_display_count_output",
+  "test_app.py::test_prompt_sentence",
+  "test_app.py::test_run_loop_single_iteration",
+  "test_app.py::test_split_tokens_basic",
+  "test_app.py::test_split_tokens_empty"
+]

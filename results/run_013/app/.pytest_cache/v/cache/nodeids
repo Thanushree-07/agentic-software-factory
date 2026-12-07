@@ -1,0 +1,14 @@
+[
+  "test_app.py::test_calculate_add",
+  "test_app.py::test_calculate_subtract",
+  "test_app.py::test_display_result",
+  "test_app.py::test_get_number_invalid_then_valid",
+  "test_app.py::test_get_number_valid",
+  "test_app.py::test_get_operation_invalid_then_valid",
+  "test_app.py::test_get_operation_minus",
+  "test_app.py::test_get_operation_plus",
+  "test_app.py::test_get_operation_quit_exit",
+  "test_app.py::test_get_operation_quit_lowercase",
+  "test_app.py::test_main_loop_quit",
+  "test_app.py::test_run"
+]

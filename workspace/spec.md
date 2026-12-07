@@ -1,34 +1,21 @@
 **Overview**  
-Create a lightweight calculator that allows users to perform addition and subtraction on two numbers. The tool should accept inputs, let the user choose the operation, and display the result instantly.  
+Create a simple calculator that performs addition and subtraction on two numbers. The tool should accept user input, display the result, and handle basic error cases.  
 
 **Requirements**  
-
 1. **Input**  
-   - Two numeric values (integers or decimals).  
-   - Optional: validation to reject non‑numeric entries.  
+   - Prompt the user to enter the first numeric value.  
+   - Prompt the user to enter the second numeric value.  
+   - Prompt the user to choose an operation: “+” for addition or “–” for subtraction.  
 
-2. **Operation Selection**  
-   - User selects either “Add” or “Subtract”.  
-   - Selection can be via a button, dropdown, or command keyword.  
+2. **Processing**  
+   - Validate that both inputs are numeric (integer or decimal).  
+   - Validate that the operation input is either “+” or “–”.  
 
-3. **Processing**  
-   - Perform the chosen arithmetic on the two inputs.  
-   - Handle edge cases such as overflow or extremely large numbers gracefully.  
+3. **Output**  
+   - Display the calculation in the format:  
+     `Result: <first value> <operation> <second value> = <result>`  
+   - If validation fails, display an appropriate error message and prompt for re‑entry.  
 
-4. **Output**  
-   - Display the computed result clearly.  
-   - Show an error message if inputs are invalid.  
-
-5. **User Interface**  
-   - Simple layout with fields for the two numbers, operation selector, and a “Calculate” trigger.  
-   - Responsive design for desktop and mobile screens.  
-
-6. **Usability**  
-   - Clear labels and placeholders for inputs.  
-   - Immediate feedback on invalid entries before calculation.  
-
-7. **Performance**  
-   - Instant calculation with negligible latency.  
-
-8. **Accessibility**  
-   - Keyboard‑navigable controls and screen‑reader friendly labels.  
+4. **User Experience**  
+   - Allow the user to perform multiple calculations in a single session until they choose to exit.  
+   - Provide a clear exit option (e.g., entering “q” or “exit”).

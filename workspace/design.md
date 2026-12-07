@@ -1,33 +1,27 @@
 **files**  
-- `main.py` – entry point, orchestrates user interaction and calls calculator logic.  
-- `calculator.py` – core arithmetic functions and validation helpers.  
-- `ui.py` – simple console‑based UI (prompts, operation selector, result / error display).  
+1. `calculator.py` – main application script  
+2. `utils.py` – helper functions for input validation and calculation  
+3. `README.md` – usage instructions  
 
 **functions**  
 
-| File | Function | Inputs | Return | Description & invalid‑input handling |
-|------|----------|--------|--------|--------------------------------------|
-| `ui.py` | `prompt_number(label: str) -> float` | `label` – text shown to the user | numeric value (`float`) | Repeatedly asks the user for a number. If the entered text cannot be converted to a float, prints an error message and re‑prompts. |
-| `ui.py` | `prompt_operation() -> str` | none | `'add'` or `'sub'` | Shows a short menu (`1) Add  2) Subtract`). Accepts `1`, `2`, `add`, `sub` (case‑insensitive). Any other input triggers an error message and re‑prompt. |
-| `ui.py` | `show_result(value: float) -> None` | computed result | `None` | Prints the result in a clear line (`Result: <value>`). |
-| `ui.py` | `show_error(message: str) -> None` | error text | `None` | Prints the message prefixed with `Error:`. |
-| `calculator.py` | `calculate(a: float, b: float, op: str) -> float` | two numbers, operation keyword (`'add'` or `'sub'`) | result (`float`) | Performs `a + b` if `op` is `'add'`, otherwise `a - b`. If `op` is anything else, raises `ValueError`. Uses Python’s built‑in arithmetic which already handles very large numbers (arbitrary‑precision `int` and `float` overflow to `inf`). |
-| `main.py` | `main() -> None` | none | `None` | Drives the program: calls `prompt_number` twice, `prompt_operation`, then `calculate`. On any raised exception it calls `show_error`. Finally calls `show_result`. Returns to the console when finished. |
+| Name | Inputs | Return value | Description & invalid‑input behavior |
+|------|--------|--------------|--------------------------------------|
+| `get_number(prompt)` | `prompt` (str) | `float` | Prompts user with `prompt`. If input is not a numeric string (int or decimal), prints “Invalid number, try again.” and repeats until a valid number is entered. |
+| `get_operation()` | – | `str` | Prompts user “Enter operation (+ or –) or q to quit:”. If input is “+” or “–”, returns it. If input is “q” or “exit” (case‑insensitive), returns “q”. For any other input, prints “Invalid operation, try again.” and repeats. |
+| `calculate(a, op, b)` | `a` (float), `op` (str), `b` (float) | `float` | Performs `a + b` if `op` is “+”, or `a - b` if `op` is “–”. No validation needed here because callers guarantee valid inputs. |
+| `display_result(a, op, b, result)` | `a` (float), `op` (str), `b` (float), `result` (float) | – | Prints `Result: <a> <op> <b> = <result>` using the original numeric values. |
+| `main_loop()` | – | – | Repeatedly: 1) call `get_number` twice, 2) call `get_operation`, 3) if operation is “q” exit loop, else call `calculate` and `display_result`. After each calculation, loop continues until user quits. |
+| `run()` | – | – | Entry point that prints a welcome message and calls `main_loop()`. |
 
 **data storage**  
-- No persistent storage is required. All values (`a`, `b`, `op`, `result`) exist only in memory as local variables within `main()`.  
+No persistent storage is required. All data (numbers, operation, result) are kept in local variables within the functions.  
 
 **how to run**  
 ```bash
-# From the directory containing the three files
-python main.py
+# Ensure you are in the directory containing calculator.py
+python calculator.py
 ```
-The program runs in the terminal. Interaction steps for the user:  
+The program will prompt for the first number, second number, and operation. Enter `q` or `exit` at the operation prompt to terminate the session.  
 
-1. The program prints a label and waits for the first number.  
-2. After a valid entry, it prompts for the second number.  
-3. It then displays the operation menu and waits for the user’s choice.  
-4. Once a valid operation is chosen, the result is shown instantly.  
-5. If any entry is invalid, an error message appears and the program re‑asks that specific input.  
-
-All interaction is keyboard‑only, making the tool accessible to screen‑readers and usable on both desktop and mobile terminal apps.
+All requirements are satisfied by the functions above, and the design uses only Python’s standard library.

@@ -1,0 +1,8 @@
+[
+  "test_app.py::test_calculate",
+  "test_app.py::test_display_result",
+  "test_app.py::test_exit_program",
+  "test_app.py::test_get_number_valid",
+  "test_app.py::test_get_operation_valid",
+  "test_app.py::test_main_loop"
+]

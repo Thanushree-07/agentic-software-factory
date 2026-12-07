@@ -1,3 +1,2 @@
 RESULT: PASS
-14
-
+12 tests passed.

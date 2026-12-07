@@ -1,0 +1,12 @@
+[
+  "test_app.py::test_c_to_f",
+  "test_app.py::test_f_to_c",
+  "test_app.py::test_format_result_float_values",
+  "test_app.py::test_format_result_int_values",
+  "test_app.py::test_parse_args_invalid_count",
+  "test_app.py::test_parse_args_invalid_number",
+  "test_app.py::test_parse_args_invalid_unit",
+  "test_app.py::test_parse_args_valid",
+  "test_app.py::test_temperature_converter_main_invalid",
+  "test_app.py::test_temperature_converter_main_success"
+]

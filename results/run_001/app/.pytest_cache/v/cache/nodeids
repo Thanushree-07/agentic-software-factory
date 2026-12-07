@@ -1,0 +1,13 @@
+[
+  "test_app.py::test_compute_addition",
+  "test_app.py::test_compute_subtraction",
+  "test_app.py::test_parse_number_invalid",
+  "test_app.py::test_parse_number_valid_float",
+  "test_app.py::test_parse_number_valid_int",
+  "test_app.py::test_run_invalid_number",
+  "test_app.py::test_run_invalid_operator",
+  "test_app.py::test_run_successful",
+  "test_app.py::test_validate_operator_invalid",
+  "test_app.py::test_validate_operator_minus",
+  "test_app.py::test_validate_operator_plus"
+]

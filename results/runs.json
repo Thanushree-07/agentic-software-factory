@@ -1,0 +1,132 @@
+[
+  {
+    "id": "run_001",
+    "idea": "a simple calculator that does addition and subtraction",
+    "finished": true,
+    "passed": true,
+    "attempts": 0,
+    "seconds": 169,
+    "note": "",
+    "time": "2026-12-06 18:19"
+  },
+  {
+    "id": "run_002",
+    "idea": "a temperature converter between celsius and fahrenheit",
+    "finished": true,
+    "passed": true,
+    "attempts": 1,
+    "seconds": 507,
+    "note": "",
+    "time": "2026-12-06 18:39"
+  },
+  {
+    "id": "run_003",
+    "idea": "a word counter that counts words in a typed sentence",
+    "finished": true,
+    "passed": true,
+    "attempts": 0,
+    "seconds": 231,
+    "note": "",
+    "time": "2026-12-06 18:43"
+  },
+  {
+    "id": "run_004",
+    "idea": "hi",
+    "finished": true,
+    "passed": true,
+    "attempts": 0,
+    "seconds": 157,
+    "note": "",
+    "time": "2026-12-06 19:00"
+  },
+  {
+    "id": "run_005",
+    "idea": "build a simple calculaor that does addtition",
+    "finished": true,
+    "passed": false,
+    "attempts": 3,
+    "seconds": 220,
+    "note": "STOPPED: step limit reached \nno tests ran in 0.01s",
+    "time": "2026-12-06 19:31"
+  },
+  {
+    "id": "run_006",
+    "idea": "a temperature converter between celsius and fahrenheit",
+    "finished": true,
+    "passed": false,
+    "attempts": 0,
+    "seconds": 10,
+    "note": "STOPPED: step limit reached",
+    "time": "2026-12-06 19:57"
+  },
+  {
+    "id": "run_007",
+    "idea": "a word counter that counts words in a typed sentence",
+    "finished": false,
+    "passed": false,
+    "attempts": "-",
+    "seconds": 2,
+    "note": "crash: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gp",
+    "time": "2026-12-06 20:02"
+  },
+  {
+    "id": "run_008",
+    "idea": "a word counter that counts words in a typed sentence",
+    "finished": false,
+    "passed": false,
+    "attempts": "-",
+    "seconds": 3,
+    "note": "crash: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gp",
+    "time": "2026-12-06 20:04"
+  },
+  {
+    "id": "run_009",
+    "idea": "a word counter that counts words in a typed sentence",
+    "finished": false,
+    "passed": false,
+    "attempts": "-",
+    "seconds": 1,
+    "note": "crash: Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does n",
+    "time": "2026-12-06 20:06"
+  },
+  {
+    "id": "run_010",
+    "idea": "a temperature converter between celsius and fahrenheit",
+    "finished": false,
+    "passed": false,
+    "attempts": "-",
+    "seconds": 0,
+    "note": "crash: Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does n",
+    "time": "2026-12-06 20:08"
+  },
+  {
+    "id": "run_011",
+    "idea": "a word counter that counts words in a typed sentence",
+    "finished": true,
+    "passed": true,
+    "attempts": 0,
+    "seconds": 304,
+    "note": "",
+    "time": "2026-12-06 20:14"
+  },
+  {
+    "id": "run_012",
+    "idea": "a simple calculator that does addition and subtraction",
+    "finished": true,
+    "passed": true,
+    "attempts": 0,
+    "seconds": 154,
+    "note": "",
+    "time": "2026-12-06 22:51"
+  },
+  {
+    "id": "run_013",
+    "idea": "a simple calculator that does addition and subtraction",
+    "finished": true,
+    "passed": true,
+    "attempts": 0,
+    "seconds": 265,
+    "note": "",
+    "time": "2026-12-07 13:04"
+  }
+]

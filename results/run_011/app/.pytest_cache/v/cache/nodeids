@@ -1,0 +1,16 @@
+[
+  "test_app.py::test_clean_word_non_string",
+  "test_app.py::test_clean_word_punctuation",
+  "test_app.py::test_count_words_basic",
+  "test_app.py::test_count_words_empty_and_hyphen",
+  "test_app.py::test_count_words_non_list",
+  "test_app.py::test_display_count_non_int",
+  "test_app.py::test_display_count_output",
+  "test_app.py::test_get_input",
+  "test_app.py::test_get_input_eof",
+  "test_app.py::test_split_words_basic",
+  "test_app.py::test_split_words_empty",
+  "test_app.py::test_split_words_multiple_spaces",
+  "test_app.py::test_trim_input_basic",
+  "test_app.py::test_trim_input_non_string"
+]

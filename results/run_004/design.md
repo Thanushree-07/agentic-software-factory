@@ -1,0 +1,2 @@
+Sure! Could you give me a short description of the application you’d like to build?  
+A few sentences about its purpose, main features, and any key constraints (e.g., target users, platforms, performance needs) will help me turn it into a clear, structured set of functional and non‑functional requirements.

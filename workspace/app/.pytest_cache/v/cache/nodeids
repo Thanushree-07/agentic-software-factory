@@ -1,16 +1,14 @@
 [
   "test_app.py::test_calculate_add",
-  "test_app.py::test_calculate_invalid_op",
-  "test_app.py::test_calculate_sub",
-  "test_app.py::test_prompt_number_invalid_then_valid",
-  "test_app.py::test_prompt_number_valid",
-  "test_app.py::test_prompt_operation_invalid_then_valid",
-  "test_app.py::test_prompt_operation_valid[1-add]",
-  "test_app.py::test_prompt_operation_valid[2-sub]",
-  "test_app.py::test_prompt_operation_valid[ADD-add]",
-  "test_app.py::test_prompt_operation_valid[SuB-sub]",
-  "test_app.py::test_prompt_operation_valid[add-add]",
-  "test_app.py::test_prompt_operation_valid[sub-sub]",
-  "test_app.py::test_show_error",
-  "test_app.py::test_show_result"
+  "test_app.py::test_calculate_subtract",
+  "test_app.py::test_display_result",
+  "test_app.py::test_get_number_invalid_then_valid",
+  "test_app.py::test_get_number_valid",
+  "test_app.py::test_get_operation_invalid_then_valid",
+  "test_app.py::test_get_operation_minus",
+  "test_app.py::test_get_operation_plus",
+  "test_app.py::test_get_operation_quit_exit",
+  "test_app.py::test_get_operation_quit_lowercase",
+  "test_app.py::test_main_loop_quit",
+  "test_app.py::test_run"
 ]
